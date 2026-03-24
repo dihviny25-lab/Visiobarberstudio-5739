@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Visio Barber Custom Tokens */
+  --color-vb-bg: #1A1A1B;
+  --color-vb-silver: #E2E2E2;
+  --color-vb-navy: #141B2D;
+  --color-vb-white: #FFFFFF;
+  --color-vb-gold: #C9A84C;
+  --color-vb-gold-light: #E8C96A;
+  --color-vb-glass: rgba(255,255,255,0.04);
+}
+
+:root {
+  --radius: 1rem;
+  --background: #1A1A1B;
+  --foreground: #FFFFFF;
+  --card: rgba(255,255,255,0.04);
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1B;
+  --popover-foreground: #FFFFFF;
+  --primary: #141B2D;
+  --primary-foreground: #FFFFFF;
+  --secondary: rgba(201,168,76,0.15);
+  --secondary-foreground: #C9A84C;
+  --muted: rgba(255,255,255,0.06);
+  --muted-foreground: #E2E2E2;
+  --accent: #C9A84C;
+  --accent-foreground: #1A1A1B;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(201,168,76,0.2);
+  --input: rgba(255,255,255,0.08);
+  --ring: #C9A84C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #1A1A1B;
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 0.5px solid rgba(201, 168, 76, 0.3);
+    border-radius: 16px;
+  }
+
+  .glass-card-strong {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 0.5px solid rgba(201, 168, 76, 0.5);
+    border-radius: 16px;
+  }
+
+  .gold-border {
+    border: 0.5px solid rgba(201, 168, 76, 0.4);
+  }
+
+  .btn-navy {
+    background-color: #141B2D;
+    color: #FFFFFF;
+    border: 0.5px solid rgba(201, 168, 76, 0.4);
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-navy:hover {
+    background-color: #1e2a45;
+    border-color: rgba(201, 168, 76, 0.7);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #C9A84C, #E8C96A);
+    color: #1A1A1B;
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #E8C96A, #C9A84C);
+    transform: translateY(-1px);
+  }
+
+  .text-gold {
+    color: #C9A84C;
+  }
+
+  .text-silver {
+    color: #E2E2E2;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-manrope {
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .laser-line {
+    background: linear-gradient(90deg, transparent, #C9A84C, #E8C96A, #C9A84C, transparent);
+    height: 2px;
+    box-shadow: 0 0 12px rgba(201, 168, 76, 0.8), 0 0 24px rgba(201, 168, 76, 0.4);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* PWA safe areas */
+@supports (padding: max(0px)) {
+  .safe-bottom {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .pb-safe {
+    padding-bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
+  }
+}
