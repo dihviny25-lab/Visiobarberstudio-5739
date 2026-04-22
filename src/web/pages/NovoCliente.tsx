@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation, useParams } from 'wouter';
+import { useLocation, useParams, useSearch } from 'wouter';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Save, Scissors, Check, X as XIcon, CheckCircle2 } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
@@ -10,10 +10,12 @@ import {
   TEMPERAMENTO_DESC,
   TIPO_FIO_LABELS,
   OBJETIVO_LABELS,
+  ESTILO_LABELS,
   type FormatoRosto,
   type Temperamento,
   type TipoFio,
   type ObjetivoImagem,
+  type EstiloVisual,
 } from '../constantes';
 import type { Cliente } from '../types';
 
@@ -25,8 +27,17 @@ type FormData = {
   temperamento: Temperamento | '';
   tipoFio: TipoFio | '';
   objetivoImagem: ObjetivoImagem | '';
+  estiloVisual: EstiloVisual | '';
   fotoBase64: string;
 };
+
+// Grupos de TipoFio para exibição
+const TIPO_FIO_GRUPOS: { grupo: string; tipos: TipoFio[] }[] = [
+  { grupo: 'Liso', tipos: ['liso_1a', 'liso_1b'] },
+  { grupo: 'Ondulado', tipos: ['ondulado_2a', 'ondulado_2b', 'ondulado_2c'] },
+  { grupo: 'Crespo', tipos: ['crespo_3a', 'crespo_3b', 'crespo_3c'] },
+  { grupo: 'Afro', tipos: ['afro_4a', 'afro_4b', 'afro_4c'] },
+];
 
 function maskWhatsApp(value: string) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -85,6 +96,9 @@ export function NovoCliente() {
   const { addCliente, updateCliente, getCliente, incrementVereditos } = useClientes();
   const isEdit = !!id && id !== 'novo';
 
+  const search = useSearch();
+  const estiloParam = new URLSearchParams(search).get('estilo') as EstiloVisual | null;
+
   const [form, setForm] = useState<FormData>({
     nome: '',
     whatsapp: '',
@@ -93,6 +107,7 @@ export function NovoCliente() {
     temperamento: '',
     tipoFio: '',
     objetivoImagem: '',
+    estiloVisual: estiloParam || '',
     fotoBase64: '',
   });
 
@@ -119,6 +134,7 @@ export function NovoCliente() {
           temperamento: (cliente.temperamento as Temperamento) || '',
           tipoFio: (cliente.tipoFio as TipoFio) || '',
           objetivoImagem: (cliente.objetivoImagem as ObjetivoImagem) || '',
+          estiloVisual: (cliente.estiloVisual as EstiloVisual) || '',
           fotoBase64: cliente.fotoBase64 || '',
         });
         setSavedId(id);
@@ -138,6 +154,7 @@ export function NovoCliente() {
       temperamento: (form.temperamento as Temperamento) || undefined,
       tipoFio: (form.tipoFio as TipoFio) || undefined,
       objetivoImagem: (form.objetivoImagem as ObjetivoImagem) || undefined,
+      estiloVisual: (form.estiloVisual as EstiloVisual) || undefined,
       fotoBase64: form.fotoBase64 || undefined,
     };
 
@@ -283,15 +300,37 @@ export function NovoCliente() {
             />
           </div>
 
-          {/* Tipo de Fio */}
+          {/* Tipo de Fio — grouped */}
           <div>
             <label className="text-xs font-manrope font-semibold mb-2 block" style={{ color: '#E2E2E2' }}>Tipo de Fio</label>
-            <OptionGrid
-              options={['liso', 'ondulado', 'crespo', 'cacheado'] as TipoFio[]}
-              value={form.tipoFio}
-              onChange={v => setForm(prev => ({ ...prev, tipoFio: v }))}
-              labelMap={TIPO_FIO_LABELS}
-            />
+            <div className="flex flex-col gap-3">
+              {TIPO_FIO_GRUPOS.map(({ grupo, tipos }) => (
+                <div key={grupo}>
+                  <p className="text-[10px] font-manrope font-semibold uppercase tracking-widest mb-1.5 pl-1" style={{ color: '#C9A84C88' }}>
+                    {grupo}
+                  </p>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {tipos.map(tipo => (
+                      <button
+                        key={tipo}
+                        type="button"
+                        onClick={() => setForm(prev => ({ ...prev, tipoFio: tipo }))}
+                        className="py-2 px-3 rounded-xl text-left transition-all duration-200"
+                        style={{
+                          background: form.tipoFio === tipo ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.04)',
+                          border: `0.5px solid ${form.tipoFio === tipo ? 'rgba(201,168,76,0.7)' : 'rgba(201,168,76,0.2)'}`,
+                        }}
+                      >
+                        <span className="text-sm font-manrope font-semibold"
+                          style={{ color: form.tipoFio === tipo ? '#C9A84C' : '#FFFFFF' }}>
+                          {TIPO_FIO_LABELS[tipo]}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Objetivo de Imagem */}
@@ -303,6 +342,34 @@ export function NovoCliente() {
               onChange={v => setForm(prev => ({ ...prev, objetivoImagem: v }))}
               labelMap={OBJETIVO_LABELS}
             />
+          </div>
+
+          {/* Estilo Visual */}
+          <div>
+            <label className="text-xs font-manrope font-semibold mb-2 block" style={{ color: '#E2E2E2' }}>Estilo Visual</label>
+            <p className="text-xs font-manrope mb-2" style={{ color: '#E2E2E299' }}>Arquétipo de imagem do cliente (opcional)</p>
+            <div className="grid grid-cols-2 gap-2">
+              {(Object.keys(ESTILO_LABELS) as EstiloVisual[]).map(estilo => (
+                <button
+                  key={estilo}
+                  type="button"
+                  onClick={() => setForm(prev => ({
+                    ...prev,
+                    estiloVisual: prev.estiloVisual === estilo ? '' : estilo,
+                  }))}
+                  className="py-2.5 px-3 rounded-xl text-left transition-all duration-200"
+                  style={{
+                    background: form.estiloVisual === estilo ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.04)',
+                    border: `0.5px solid ${form.estiloVisual === estilo ? 'rgba(201,168,76,0.7)' : 'rgba(201,168,76,0.2)'}`,
+                  }}
+                >
+                  <span className="text-sm font-manrope font-semibold"
+                    style={{ color: form.estiloVisual === estilo ? '#C9A84C' : '#FFFFFF' }}>
+                    {ESTILO_LABELS[estilo]}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </GlassCard>
 

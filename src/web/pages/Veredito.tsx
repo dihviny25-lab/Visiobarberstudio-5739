@@ -9,14 +9,17 @@ import { useClientes } from '../hooks/useClientes';
 import { gerarVeredito } from '../lib/veredictoEngine';
 import {
   CORTES_INFO,
+  ESTILOS_INFO,
   FORMATO_ROSTO_LABELS,
   TEMPERAMENTO_LABELS,
   TIPO_FIO_LABELS,
   OBJETIVO_LABELS,
+  ESTILO_LABELS,
   type FormatoRosto,
   type Temperamento,
   type TipoFio,
   type ObjetivoImagem,
+  type EstiloVisual,
 } from '../constantes';
 import type { Veredito as VereType } from '../types';
 
@@ -37,6 +40,16 @@ const CORTE_IMAGES: Record<string, string> = {
   pompadour: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80',
   fohawk: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=400&q=80',
   long_top_fade: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
+  curtains: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=80',
+  long_shag: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80',
+  wavy_crop: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400&q=80',
+  shag_texturizado: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80',
+  pompadour_suave: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&q=80',
+  mohawk_moderno: 'https://images.unsplash.com/photo-1534308143481-c55f00be8bd7?w=400&q=80',
+  disconnected_undercut: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80',
+  drop_fade: 'https://images.unsplash.com/photo-1520808663317-647b476a81b9?w=400&q=80',
+  high_top_fade: 'https://images.unsplash.com/photo-1583864697784-a0efc8379f70?w=400&q=80',
+  waves_360: 'https://images.unsplash.com/photo-1618453292459-37b0d28ac42c?w=400&q=80',
 };
 
 // Placeholder silhouette para antes/depois quando não há foto
@@ -198,6 +211,33 @@ export function Veredito() {
                 </div>
               )}
             </div>
+
+            {/* Badge Estilo Visual */}
+            {(veredito.estiloDetectado || cliente.estiloVisual) && (() => {
+              const estiloId = (veredito.estiloDetectado || cliente.estiloVisual) as EstiloVisual;
+              const info = ESTILOS_INFO[estiloId];
+              if (!info) return null;
+              return (
+                <div className="mt-3 flex items-center gap-3 rounded-xl p-3 overflow-hidden relative"
+                  style={{ background: 'rgba(201,168,76,0.07)', border: '0.5px solid rgba(201,168,76,0.3)' }}>
+                  <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+                    <img src={info.imagem} alt={info.nome} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[9px] font-manrope font-semibold uppercase tracking-widest" style={{ color: '#C9A84C' }}>
+                      ARQUÉTIPO VISUAL
+                    </p>
+                    <p className="text-sm font-playfair font-bold text-white">{info.nome}</p>
+                    <p className="text-[11px] font-manrope truncate" style={{ color: '#E2E2E299' }}>{info.tagline}</p>
+                  </div>
+                  <div className="flex gap-1 flex-shrink-0">
+                    {info.paleta.slice(0, 3).map((c, i) => (
+                      <div key={i} className="w-3 h-3 rounded-full" style={{ background: c }} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
           </GlassCard>
 
           {/* Top 3 Cortes */}

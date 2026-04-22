@@ -1,11 +1,12 @@
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { Home, Camera, Users, Scissors } from 'lucide-react';
+import { Home, Camera, Users, Scissors, Palette } from 'lucide-react';
 
 const tabs = [
   { path: '/', icon: Home, label: 'Dashboard' },
   { path: '/scanner', icon: Camera, label: 'Scanner' },
   { path: '/clientes', icon: Users, label: 'Clientes' },
+  { path: '/estilos', icon: Palette, label: 'Estilos' },
   { path: '/veredito', icon: Scissors, label: 'Veredito' },
 ];
 

@@ -1,26 +1,18 @@
 import {
   Scissors, Shield, Layers, Wind, Minus, TrendingUp,
   AlignLeft, GraduationCap, ArrowRight, Square, Zap,
-  Box, Crown, ChevronsUp, BarChart2,
+  Box, Crown, ChevronsUp, BarChart2, Columns, Feather,
+  Activity, ArrowDown, RefreshCw,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 const ICON_MAP: Record<string, LucideIcon> = {
-  scissors: Scissors,
-  shield: Shield,
-  layers: Layers,
-  wind: Wind,
-  minus: Minus,
-  'trending-up': TrendingUp,
-  'align-left': AlignLeft,
-  'graduation-cap': GraduationCap,
-  'arrow-right': ArrowRight,
-  square: Square,
-  zap: Zap,
-  box: Box,
-  crown: Crown,
-  'chevrons-up': ChevronsUp,
-  'bar-chart-2': BarChart2,
+  scissors: Scissors, shield: Shield, layers: Layers, wind: Wind,
+  minus: Minus, 'trending-up': TrendingUp, 'align-left': AlignLeft,
+  'graduation-cap': GraduationCap, 'arrow-right': ArrowRight, square: Square,
+  zap: Zap, box: Box, crown: Crown, 'chevrons-up': ChevronsUp,
+  'bar-chart-2': BarChart2, columns: Columns, feather: Feather,
+  activity: Activity, 'arrow-down': ArrowDown, 'refresh-cw': RefreshCw,
 };
 
 interface CorteIconProps {

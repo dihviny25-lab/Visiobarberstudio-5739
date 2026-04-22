@@ -7,6 +7,8 @@ import { Scanner } from "./pages/Scanner";
 import { Clientes } from "./pages/Clientes";
 import { NovoCliente } from "./pages/NovoCliente";
 import { Veredito } from "./pages/Veredito";
+import { Estilos } from "./pages/Estilos";
+import { EstiloDetalhe } from "./pages/EstiloDetalhe";
 import { Onboarding } from "./pages/Onboarding";
 import { useBarberProfile } from "./hooks/useBarberProfile";
 import { useState } from "react";
@@ -31,6 +33,8 @@ function AppContent() {
         <Route path="/clientes" component={Clientes} />
         <Route path="/clientes/novo" component={NovoCliente} />
         <Route path="/clientes/:id" component={NovoCliente} />
+        <Route path="/estilos" component={Estilos} />
+        <Route path="/estilos/:id" component={EstiloDetalhe} />
         <Route path="/veredito/:id" component={Veredito} />
         <Route path="/veredito">
           {() => {

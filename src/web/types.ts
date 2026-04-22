@@ -1,4 +1,4 @@
-import type { FormatoRosto, Temperamento, TipoFio, ObjetivoImagem } from './constantes';
+import type { FormatoRosto, Temperamento, TipoFio, ObjetivoImagem, EstiloVisual } from './constantes';
 
 export interface Cliente {
   id: string;
@@ -10,6 +10,7 @@ export interface Cliente {
   temperamento?: Temperamento;
   tipoFio?: TipoFio;
   objetivoImagem?: ObjetivoImagem;
+  estiloVisual?: EstiloVisual;
   // Foto capturada
   fotoBase64?: string;
   // Meta
@@ -21,10 +22,11 @@ export interface Cliente {
 export interface Veredito {
   id: string;
   clienteId: string;
-  cortes: string[]; // IDs dos cortes de constantes.ts
+  cortes: string[];
   excecoes: string[];
   ajusteFio: string;
   ajusteObjetivo: string;
+  estiloDetectado?: EstiloVisual;
   dataVeredito: string;
   fotoAntes?: string;
 }
